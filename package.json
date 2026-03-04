@@ -1,0 +1,46 @@
+{
+  "name": "pm-crypto-place-order-electron",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "main.js",
+  "description": "Electron helper to place BTC up/down orders on Polymarket 5m/15m/1h markets",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "@polymarket/clob-client": "^5.2.1",
+    "dotenv": "^16.4.5",
+    "ethers": "^5.8.0",
+    "https-proxy-agent": "^7.0.6",
+    "socks-proxy-agent": "^8.0.5",
+    "undici": "^7.22.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.lining.pmcryptoorder",
+    "productName": "PM Crypto Order",
+    "executableName": "PMCryptoOrder",
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.finance"
+    }
+  }
+}

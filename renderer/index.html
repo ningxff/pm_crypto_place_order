@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Polymarket BTC 下单助手</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>Polymarket BTC 下单助手</h1>
+      </header>
+
+      <section class="credentials">
+        <div class="field">
+          <label for="proxyInput">代理地址</label>
+          <input id="proxyInput" type="text" placeholder="http://127.0.0.1:7890 或 socks5://127.0.0.1:7890" autocomplete="off" />
+        </div>
+        <button id="applyProxyBtn" class="primary">应用代理</button>
+        <div class="field">
+          <label for="privateKey">私钥</label>
+          <input id="privateKey" type="password" placeholder="0x..." autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="funder">Funder 地址</label>
+          <input id="funder" type="text" placeholder="0x..." autocomplete="off" />
+        </div>
+        <button id="applyCredsBtn" class="primary">应用凭证</button>
+      </section>
+
+      <section class="controls">
+        <div class="field">
+          <label for="interval">市场周期</label>
+          <select id="interval">
+            <option value="5m" selected>5 分钟</option>
+            <option value="15m">15 分钟</option>
+            <option value="1h">1 小时</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="direction">方向</label>
+          <select id="direction">
+            <option value="up">UP</option>
+            <option value="down">DOWN</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="price">价格 (0-1)</label>
+          <input id="price" type="number" step="0.0001" min="0.0001" max="0.9999" value="0.5" />
+        </div>
+
+        <div class="field">
+          <label for="size">份额</label>
+          <input id="size" type="number" step="0.01" min="0.01" value="5" />
+        </div>
+
+        <div class="field">
+          <label for="orderType">订单类型</label>
+          <select id="orderType">
+            <option value="FAK" selected>FAK</option>
+            <option value="FOK">FOK</option>
+            <option value="GTC">GTC</option>
+          </select>
+        </div>
+
+        <button id="placeBtn" class="primary">下单</button>
+        <div id="orderTypeHint" class="hint">FAK: 可部分成交，未成交部分立即取消。</div>
+
+        <div class="holdings" id="holdingsWrap">
+          <div class="holdings-title">当前持有订单</div>
+          <div id="holdingsList" class="holdings-list">暂无订单</div>
+        </div>
+      </section>
+
+      <section class="market-info">
+        <div><strong>当前 Market:</strong> <span id="slug">-</span></div>
+        <div><strong>Question:</strong> <span id="question">-</span></div>
+        <div>
+          <strong>当前配置:</strong>
+          <span>proxy=<span id="proxyValue">none</span> | 私钥=<span id="keyStatus">missing</span> | funder=<span id="funderStatus">missing</span></span>
+        </div>
+        <div><strong>状态:</strong> <span id="status">初始化中...</span></div>
+      </section>
+
+      <section class="books">
+        <article>
+          <h2>YES (UP) Orderbook</h2>
+          <div class="table-wrap">
+            <table id="yesTable">
+              <thead>
+                <tr><th>Side</th><th>Price</th><th>Size</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article>
+          <h2>NO (DOWN) Orderbook</h2>
+          <div class="table-wrap">
+            <table id="noTable">
+              <thead>
+                <tr><th>Side</th><th>Price</th><th>Size</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <h2>最近事件</h2>
+        <pre id="events"></pre>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
